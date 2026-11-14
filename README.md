@@ -120,6 +120,15 @@ release may add or change names, and the changelog says which. There is no
 binary compatibility question to answer — the version is the header's contract
 version, and consumers recompile.
 
+## Branches and releases
+
+Daily development happens on the `develop` branch; do not commit to `main` directly.
+
+- `develop`: the development branch. All changes land here first.
+- `main`: the release branch. It only receives merges from `develop`, and tags are cut on `main`
+  only.
+- To release: merge `develop` into `main`, tag on `main`, then push `main` and the tag.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
