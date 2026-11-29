@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The self-test is the contract in runnable form: it asserts the binary layout
+# (a GUID is exactly 16 bytes, PiResult is 32-bit, IPiUnknown sits first in
+# PiRefCountedBase) and the semantics of the shared vocabulary, and it runs as
+# both C and C++ - that pair is what the README promises. Windows exercises
+# MSVC, Linux exercises gcc and clang, which is enough for a header whose
+# platform surface is two typedefs and two interlocked intrinsics.
+#
+# The Conan route is not exercised here: it is exercised by piplugin's pipeline,
+# which conan-creates this package from the revision its pibase.pin names. This
+# workflow keeps the source route honest in the package's own home.
+#
+# windows-latest ships Visual Studio 2022, which is what the `default` preset
+# names; ubuntu-latest ships Ninja, which `default-unix` needs.
+
+jobs:
+  windows:
+    name: windows · MSVC
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset default
+      - name: Build
+        run: cmake --build --preset default
+      - name: Test
+        run: ctest --preset default
+
+  linux:
+    name: linux · ${{ matrix.compiler }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    env:
+      CC: ${{ matrix.compiler == 'gcc' && 'gcc' || 'clang' }}
+      CXX: ${{ matrix.compiler == 'gcc' && 'g++' || 'clang++' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset default-unix
+      - name: Build
+        run: cmake --build --preset default-unix
+      - name: Test
+        run: ctest --preset default-unix
