@@ -9,7 +9,7 @@
     {
       "name": "default",
       "displayName": "generic (no conan) - Visual Studio 2022, x64",
-      "description": "Windows: 不依赖 conan 的通用配置。构建目录 build/generic。",
+      "description": "Windows: 不依赖 conan 的通用配置（VS 2022 生成器）。装的是 VS 2026 时改用 default-vs2026。构建目录 build/generic。",
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -21,6 +21,25 @@
         "strategy": "external"
       },
       "binaryDir": "${sourceDir}/build/generic",
+      "cacheVariables": {
+        "PI_BASE_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "default-vs2026",
+      "displayName": "generic (no conan) - Visual Studio 2026, x64",
+      "description": "Windows: 同 default，但给装的是 VS 2026（内部版本 18）的机器 —— 它找不到 \"Visual Studio 17 2022\" 的实例，cmake --preset default 会失败。构建目录独立，避免两种生成器互相改写对方的缓存。",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "generator": "Visual Studio 18 2026",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "binaryDir": "${sourceDir}/build/vs2026",
       "cacheVariables": {
         "PI_BASE_BUILD_TESTS": "ON"
       }
@@ -49,6 +68,11 @@
       "configuration": "Debug"
     },
     {
+      "name": "default-vs2026",
+      "configurePreset": "default-vs2026",
+      "configuration": "Debug"
+    },
+    {
       "name": "default-unix",
       "configurePreset": "default-unix"
     }
@@ -57,6 +81,14 @@
     {
       "name": "default",
       "configurePreset": "default",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "default-vs2026",
+      "configurePreset": "default-vs2026",
       "configuration": "Debug",
       "output": {
         "outputOnFailure": true
