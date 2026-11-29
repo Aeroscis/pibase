@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.23)
 project(pibase
     VERSION 0.1.0
     DESCRIPTION "The PI family base layer: dependency-free C vocabulary shared by every PI library"
-    HOMEPAGE_URL "https://gitee.com/Aeroscis/pibase"
+    HOMEPAGE_URL "https://github.com/Aeroscis/pibase"
     LANGUAGES C CXX)
 
 option(PI_BASE_BUILD_TESTS "Build pibase's own self-test" ON)

@@ -9,7 +9,7 @@ class PiBaseConan(ConanFile):
     version = "0.1.0"
     license = "MIT"
     author = "Aeroscis"
-    url = "https://gitee.com/Aeroscis/pibase"
+    url = "https://github.com/Aeroscis/pibase"
     description = "The PI family base layer: dependency-free C vocabulary shared by every PI library"
     topics = ("base", "c", "abi", "ffi", "header-only")
 
