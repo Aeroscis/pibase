@@ -16,8 +16,11 @@ on:
 # which conan-creates this package from the revision its pibase.pin names. This
 # workflow keeps the source route honest in the package's own home.
 #
-# windows-latest ships Visual Studio 2022, which is what the `default` preset
-# names; ubuntu-latest ships Ninja, which `default-unix` needs.
+# windows-latest ships Visual Studio 2026 (internal version 18), which is what
+# the `default-vs2026` preset names - the `default` preset asks for the VS 17
+# generator and fails there, so the CI uses the 2026 one and `default` stays for
+# local machines with a VS 2022 instance. ubuntu-latest ships Ninja, which
+# `default-unix` needs.
 
 jobs:
   windows:
@@ -26,11 +29,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake --preset default
+        run: cmake --preset default-vs2026
       - name: Build
-        run: cmake --build --preset default
+        run: cmake --build --preset default-vs2026
       - name: Test
-        run: ctest --preset default
+        run: ctest --preset default-vs2026
 
   linux:
     name: linux · ${{ matrix.compiler }}
